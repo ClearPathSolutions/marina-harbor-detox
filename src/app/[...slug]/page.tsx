@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageTitle, pageTitleText } from "@/lib/title";
+import { pageTitle, pageTitleText, postTitle } from "@/lib/title";
 import { notFound } from "next/navigation";
 import ContentPage from "@/components/ContentPage";
 import { BIO_SLUGS, getAllDocs, getDocBySegments, leadImage, pathSegments } from "@/lib/content";
@@ -41,13 +41,25 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const canonicalPath = new URL(doc.url).pathname.replace(/\/$/, "") || "/";
   // Thin transactional confirmation page shouldn't appear in search results.
   const noindex = canonicalPath === "/thank-you";
+  // Posts: seoTitle when set, else the existing title field, with the 60-char
+  // brand rule (ClickUp 1dfjb8tm5yn). Pages keep the 70-char pageTitle rule.
+  const isPost = doc.type === "post";
+  const titleText = isPost ? postTitle(doc.seoTitle?.trim() || doc.title) : pageTitleText(doc.title);
   return {
-    title: pageTitle(doc.title),
+    title: isPost ? { absolute: titleText } : pageTitle(doc.title),
     description: doc.metaDescription,
     alternates: { canonical: canonicalPath },
     robots: noindex ? { index: false, follow: true } : undefined,
+    // The layout's twitter block hard-codes the homepage title; a page-level
+    // object replaces it wholesale, so restate card and image too.
+    twitter: {
+      card: "summary_large_image",
+      title: titleText,
+      description: doc.metaDescription,
+      images: [img ?? site.ogFallback],
+    },
     openGraph: {
-      title: pageTitleText(doc.title),
+      title: titleText,
       description: doc.metaDescription,
       url: canonicalPath,
       type: doc.type === "post" ? "article" : "website",

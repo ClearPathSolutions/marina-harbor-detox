@@ -24,6 +24,23 @@ export function pageTitle(raw: string): Metadata["title"] {
   return base.length <= MAX_TITLE ? { absolute: base } : base;
 }
 
+/** Longest blog-post <title> we aim for (ClickUp 1dfjb8tm5yn). */
+export const POST_TITLE_MAX = 60;
+
+/**
+ * Finished <title> text for a blog post (also used for og:title and
+ * twitter:title). Any brand already on `raw` is stripped, then the full brand
+ * is added if the result stays within 60 chars, else the short brand, else
+ * none. Never truncated, never "…". The post's <h1> is not affected.
+ */
+export function postTitle(raw: string): string {
+  const base = raw.replace(/\s*[|–—-]\s*Marina Harbor( Detox)?\s*$/i, "").trim();
+  for (const suffix of [SUFFIX, SHORT_SUFFIX]) {
+    if (base.length + suffix.length <= POST_TITLE_MAX) return base + suffix;
+  }
+  return base;
+}
+
 /** The same title as a plain string, for og:title / twitter:title. */
 export function pageTitleText(raw: string): string {
   const t = pageTitle(raw);
