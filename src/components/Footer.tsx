@@ -3,7 +3,6 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { Clock, Facebook, Instagram, LinkedIn, Mail, MapPin, Phone } from "./Icons";
 import CopyrightYear from "./CopyrightYear";
-import CorrespondenceDisclaimer from "./CorrespondenceDisclaimer";
 import { editorialPolicyServed, EDITORIAL_POLICY_PATH } from "@/lib/editorial";
 import { LEGAL_PATHS } from "@/lib/legal";
 
@@ -144,10 +143,15 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Correspondence disclaimer — sits under the Contact column / email above */}
+      {/* Correspondence disclaimer — the full text lives in the Terms of Service */}
       <div className="border-t border-white/10">
-        <div className="container-x py-8">
-          <CorrespondenceDisclaimer variant="compact" headingLevel={3} className="max-w-5xl" />
+        <div className="container-x py-4 text-center text-xs text-white/50 sm:text-left">
+          <Link
+            href={`${LEGAL_PATHS.terms}#electronic-communications-disclaimer`}
+            className="underline underline-offset-2 hover:text-orange-400"
+          >
+            Electronic Communications &amp; Formal Correspondence Disclaimer
+          </Link>
         </div>
       </div>
 

@@ -9,8 +9,8 @@ export const DISCLAIMER_PARAGRAPHS = [
 ];
 
 type Props = {
-  /** "compact" = footer small print on navy; "full" = readable notice on a light page. */
-  variant?: "compact" | "full";
+  /** Only the "full" readable notice remains; the footer now links to the Terms of Service section. */
+  variant?: "full";
   /** Heading level that fits the surrounding outline. */
   headingLevel?: 2 | 3 | 4;
   className?: string;
@@ -19,28 +19,19 @@ type Props = {
 export default function CorrespondenceDisclaimer({ variant = "full", headingLevel = 3, className = "" }: Props) {
   const Heading = `h${headingLevel}` as "h2" | "h3" | "h4";
   const headingId = `correspondence-disclaimer-${variant}`;
-  const compact = variant === "compact";
 
   return (
     <aside
       aria-labelledby={headingId}
-      className={`${
-        compact
-          ? "text-xs leading-relaxed text-white/60"
-          : "rounded-3xl border border-navy-100 bg-white p-6 text-sm leading-relaxed text-navy-900/75 shadow-soft sm:p-7"
-      } ${className}`}
+      className={`rounded-3xl border border-navy-100 bg-white p-6 text-sm leading-relaxed text-navy-900/75 shadow-soft sm:p-7 ${className}`}
     >
       <Heading
         id={headingId}
-        className={
-          compact
-            ? "text-xs font-semibold uppercase tracking-[0.15em] text-white"
-            : "font-display text-lg font-semibold text-navy-900"
-        }
+        className="font-display text-lg font-semibold text-navy-900"
       >
         {DISCLAIMER_HEADING}
       </Heading>
-      <div className={compact ? "mt-3 space-y-2" : "mt-4 space-y-3"}>
+      <div className="mt-4 space-y-3">
         {DISCLAIMER_PARAGRAPHS.map((p) => (
           <p key={p.slice(0, 24)}>{p}</p>
         ))}
