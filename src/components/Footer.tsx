@@ -3,6 +3,7 @@ import Link from "next/link";
 import { site } from "@/lib/site";
 import { Clock, Facebook, Instagram, LinkedIn, Mail, MapPin, Phone } from "./Icons";
 import CopyrightYear from "./CopyrightYear";
+import CorrespondenceDisclaimer from "./CorrespondenceDisclaimer";
 import { editorialPolicyServed, EDITORIAL_POLICY_PATH } from "@/lib/editorial";
 import { LEGAL_PATHS } from "@/lib/legal";
 
@@ -140,6 +141,13 @@ export default function Footer() {
               Open 24 hours · 7 days a week
             </li>
           </ul>
+        </div>
+      </div>
+
+      {/* Correspondence disclaimer — sits under the Contact column / email above */}
+      <div className="border-t border-white/10">
+        <div className="container-x py-8">
+          <CorrespondenceDisclaimer variant="compact" headingLevel={3} className="max-w-5xl" />
         </div>
       </div>
 

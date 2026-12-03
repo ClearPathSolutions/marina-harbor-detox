@@ -6,6 +6,7 @@ import MobileCTABar from "./MobileCTABar";
 import CTASection from "./CTASection";
 import FacilityGallery from "./FacilityGallery";
 import LeadForm from "./LeadForm";
+import CorrespondenceDisclaimer from "./CorrespondenceDisclaimer";
 import ConsentMap from "./ConsentMap";
 import TeamPreview from "./TeamPreview";
 
@@ -761,6 +762,7 @@ export default function ContentPage({ doc }: { doc: Doc }) {
                     <Clock className="mt-0.5 h-5 w-5 shrink-0 text-orange-500" /> Open 24 hours · 7 days a week
                   </li>
                 </ul>
+                <CorrespondenceDisclaimer variant="full" headingLevel={3} className="mt-8" />
                 <div className="mt-8 overflow-hidden rounded-3xl border border-navy-100 bg-sand-100 shadow-soft">
                   <ConsentMap query={mapsQuery} />
                 </div>
