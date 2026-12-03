@@ -745,37 +745,39 @@ export default function ContentPage({ doc }: { doc: Doc }) {
         {/* Contact: map + message form */}
         {isContact && (
           <section className="bg-sand-50 section">
-            <div className="container-x grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-              <div>
-                <span className="eyebrow">Get In Touch</span>
-                <h2 className="mt-3 h-section text-navy-900">We&rsquo;re here around the clock</h2>
-                <ul className="mt-6 grid gap-5 text-navy-900/80">
-                  <li className="flex items-start gap-3">
-                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-orange-500" />
-                    <a href={site.phones.primary.href} className="font-semibold hover:text-orange-600" suppressHydrationWarning>{site.phones.primary.label}</a>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-orange-500" />
-                    <span>{site.address.street}<br />{site.address.city}, {site.address.state} {site.address.zip}</span>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <Clock className="mt-0.5 h-5 w-5 shrink-0 text-orange-500" /> Open 24 hours · 7 days a week
-                  </li>
-                </ul>
-                <CorrespondenceDisclaimer variant="full" headingLevel={3} className="mt-8" />
-                <div className="mt-8 overflow-hidden rounded-3xl border border-navy-100 bg-sand-100 shadow-soft">
-                  <ConsentMap query={mapsQuery} />
+            <div className="container-x">
+              <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+                <div>
+                  <span className="eyebrow">Get In Touch</span>
+                  <h2 className="mt-3 h-section text-navy-900">We&rsquo;re here around the clock</h2>
+                  <ul className="mt-6 grid gap-5 text-navy-900/80">
+                    <li className="flex items-start gap-3">
+                      <Phone className="mt-0.5 h-5 w-5 shrink-0 text-orange-500" />
+                      <a href={site.phones.primary.href} className="font-semibold hover:text-orange-600" suppressHydrationWarning>{site.phones.primary.label}</a>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-orange-500" />
+                      <span>{site.address.street}<br />{site.address.city}, {site.address.state} {site.address.zip}</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <Clock className="mt-0.5 h-5 w-5 shrink-0 text-orange-500" /> Open 24 hours · 7 days a week
+                    </li>
+                  </ul>
+                  <div className="mt-8 overflow-hidden rounded-3xl border border-navy-100 bg-sand-100 shadow-soft">
+                    <ConsentMap query={mapsQuery} />
+                  </div>
+                  <a
+                    href={site.address.maps}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-orange-600 hover:text-orange-700"
+                  >
+                    <MapPin className="h-4 w-4" /> View on Google Maps <ArrowRight className="h-4 w-4" />
+                  </a>
                 </div>
-                <a
-                  href={site.address.maps}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-orange-600 hover:text-orange-700"
-                >
-                  <MapPin className="h-4 w-4" /> View on Google Maps <ArrowRight className="h-4 w-4" />
-                </a>
+                <LeadForm intent="contact" />
               </div>
-              <LeadForm intent="contact" />
+              <CorrespondenceDisclaimer variant="full" headingLevel={3} className="mt-12 lg:mt-16" />
             </div>
           </section>
         )}
