@@ -16,6 +16,8 @@ export type Doc = {
   slug: string;
   type: "page" | "post";
   title: string;
+  /** Posts only, optional: SEO <title> separate from the H1. Max 60 chars. Wins over `title`. */
+  seoTitle?: string;
   h1: string;
   metaDescription: string;
   canonical: string;
