@@ -33,7 +33,7 @@ function datedPostRedirects() {
 // "Content-Security-Policy" once it is clean.
 //
 // Allowed origins correspond to what the code actually loads:
-//   googletagmanager.com / google-analytics.com  — Analytics.tsx (GA4, Ads, GTM)
+//   googletagmanager.com / google-analytics.com  — Analytics.tsx (GA4, Ads via gtag.js)
 //   connect.facebook.net / facebook.com          — Analytics.tsx (Meta Pixel)
 //   cdn.trustindex.io                            — Reviews.tsx
 //   google.com/maps, gstatic.com                 — ConsentMap.tsx
@@ -50,7 +50,7 @@ const csp = [
   "img-src 'self' data: blob: https://api.clarionlabs.ai https://www.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://cdn.trustindex.io https://*.googleusercontent.com https://maps.gstatic.com https://*.tctm.co",
   "font-src 'self' data: https://fonts.gstatic.com",
   "connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com https://connect.facebook.net https://cdn.trustindex.io https://*.tctm.co https://api.clarionlabs.ai https://www.clarionlabs.ai",
-  "frame-src https://www.google.com https://maps.google.com https://cdn.trustindex.io https://www.googletagmanager.com",
+  "frame-src https://www.google.com https://maps.google.com https://cdn.trustindex.io",
   // NOTE: `upgrade-insecure-requests` is ignored in a report-only policy and
   // logs a console warning, so it is omitted here. Add it back when this is
   // promoted to the enforcing `Content-Security-Policy` header.

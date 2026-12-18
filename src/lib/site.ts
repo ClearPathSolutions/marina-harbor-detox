@@ -49,11 +49,6 @@ export const site = {
   widgets: {
     trustindexLoader: "718a667695be9627c1963405c60",
     elfsightApp: "de52e11c-b5df-4d05-8281-0a00d33a23e0",
-    // Google Tag Manager container. Lives here rather than only in
-    // NEXT_PUBLIC_GTM_ID because the Vercel project has no env vars set, so an
-    // env-only gate meant GTM never actually loaded in production. The env var
-    // still wins if it is set, which keeps per-environment overrides possible.
-    gtmId: "GTM-5QPLKQHB",
     // Clarion Labs — hosts the chat widget + insurance-verification form capture.
     //
     // The key is read from NEXT_PUBLIC_CLARION_SITE_KEY when it is set, so it can
@@ -64,10 +59,10 @@ export const site = {
     // That is not a leak — a Clarion site key is public by design and already
     // ships in the page source.
     //
-    // The literal stays as the fallback for the same reason gtmId above does: this
-    // Vercel project has no env vars set, and an env-only gate would take the chat
-    // widget, form capture and the blog embed down with it — form capture being
-    // the only delivery path the insurance-verification form has.
+    // The literal stays as the fallback because this Vercel project has no env
+    // vars set, and an env-only gate would take the chat widget, form capture and
+    // the blog embed down with it — form capture being the only delivery path the
+    // insurance-verification form has.
     clarion: {
       siteKey: process.env.NEXT_PUBLIC_CLARION_SITE_KEY || "cpx_8RF5FiJFYnDZgaFMY2fjSTtjCTQ84Wmk",
       api: "https://api.clarionlabs.ai",

@@ -4,7 +4,6 @@ import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { analyticsPath, isClinicalRoute, REDACTED_TITLE } from "@/lib/clinicalRoutes";
-import { site } from "@/lib/site";
 
 /**
  * Marketing & analytics tags, ported from the WordPress site.
@@ -16,7 +15,8 @@ import { site } from "@/lib/site";
  *   NEXT_PUBLIC_GA_ID          GA4 measurement id            e.g. G-XXXXXXX
  *   NEXT_PUBLIC_GOOGLE_ADS_ID  Google Ads conversion id      e.g. AW-XXXXXXXXX
  *   NEXT_PUBLIC_META_PIXEL_ID  Meta (Facebook) Pixel id      e.g. 123456789012345
- *   NEXT_PUBLIC_GTM_ID         Google Tag Manager (optional) e.g. GTM-XXXXXXX
+ *
+ * Google Tag Manager was removed from the site; do not reintroduce it here.
  *
  * Consent: we implement Google Consent Mode v2 with all storage DENIED by default,
  * and Meta Pixel consent REVOKED by default. The CookieConsent banner flips these to
@@ -35,11 +35,9 @@ export default function Analytics() {
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
   const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
   const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
-  // Env var wins; otherwise fall back to the container configured in site.ts.
-  const gtmId = process.env.NEXT_PUBLIC_GTM_ID || site.widgets.gtmId;
 
   const useGtag = Boolean(gaId || adsId);
-  const enabled = useGtag || Boolean(pixelId) || Boolean(gtmId);
+  const enabled = useGtag || Boolean(pixelId);
 
   const pathname = usePathname();
   // The init scripts already establish the tag; the first effect run is the
@@ -77,7 +75,7 @@ export default function Analytics() {
 
   return (
     <>
-      {/* Consent Mode v2 defaults — must run before any gtag/GTM load */}
+      {/* Consent Mode v2 defaults — must run before any gtag load */}
       <Script id="consent-default" strategy="beforeInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
@@ -96,24 +94,6 @@ export default function Analytics() {
           gtag('js', new Date());
         `}
       </Script>
-
-      {/* Google Tag Manager.
-          `lazyOnload`, not `afterInteractive`: this container pulls ~446 KiB
-          (gtm.js + two gtag bundles) plus Microsoft Clarity, and on a throttled
-          connection that saturated the link while the hero image was still in
-          flight — LCP measured 9.8s. Deferring it past the load event takes the
-          whole container off the critical path. Tags still fire; they fire a
-          beat later. */}
-      {gtmId && (
-        <Script id="gtm" strategy="lazyOnload">
-          {`
-            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-            var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-            j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-            f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');
-          `}
-        </Script>
-      )}
 
       {/* GA4 + Google Ads (gtag.js). send_page_view is off: the effect above
           owns pageviews so clinical paths can be redacted before they are sent. */}

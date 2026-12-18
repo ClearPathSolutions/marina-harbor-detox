@@ -139,10 +139,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${poppins.variable} ${montserrat.variable}`} suppressHydrationWarning>
       <head>
         {/* Warm connections for the third parties that still load during the
-            initial page, so their TLS handshake is not serialised after the HTML.
-            GTM is deliberately absent — it is deferred to lazyOnload, and
-            preconnecting to an origin we will not use until after load wastes
-            one of the browser's connections. */}
+            initial page, so their TLS handshake is not serialised after the HTML. */}
         <link rel="preconnect" href="https://264810.tctm.co" />
         <link rel="preconnect" href="https://www.clarionlabs.ai" />
         <link rel="preconnect" href="https://api.clarionlabs.ai" />
@@ -179,18 +176,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script async src="https://264810.tctm.co/t.js" />
       </head>
       <body>
-        {/* GTM's no-JS fallback. Must be the first thing in <body> per Google's
-            install, and it is separate from the container loader in Analytics
-            because that one is a client component. */}
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${site.widgets.gtmId}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-            title="Google Tag Manager"
-          />
-        </noscript>
         {/* First focusable element on every page — lets keyboard and screen-reader
             users jump the header nav straight to <main id="main">. Visually hidden
             until focused. */}
