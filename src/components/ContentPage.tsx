@@ -27,6 +27,7 @@ import {
 } from "@/lib/content";
 import { editorialPolicyServed, EDITORIAL_POLICY_PATH } from "@/lib/editorial";
 import { site, tourPhotos } from "@/lib/site";
+import { h1Override } from "@/lib/h1-overrides";
 import { createLinker, type Linker } from "@/lib/prose";
 import {
   blogPostingSchema,
@@ -558,7 +559,7 @@ export default function ContentPage({ doc }: { doc: Doc }) {
             The band itself is components/PageHero, shared with /about/team and
             /blog so all three agree on alignment, scrim and the no-photo case. */}
         <PageHero
-          title={doc.h1}
+          title={h1Override(doc) ?? doc.h1}
           crumbs={crumbs}
           photo={heroPhoto}
           photoAlt={doc.type === "post" ? doc.h1 : undefined}
