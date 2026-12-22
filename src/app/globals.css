@@ -218,8 +218,40 @@
 .editorial-policy th { @apply bg-sand-50 font-semibold text-navy-900; }
 .editorial-policy tbody tr:last-child td { @apply border-b-0; }
 
-/* Clarion blog embed — listing card covers. The embed boxes them at 16:9, but
-   Clarion draws its covers at 1200x630 with the headline near the left edge,
-   so object-fit: cover was trimming the artwork's sides. Matching the cover's
-   own shape shows all of it. The post view already sizes its cover naturally. */
-[data-clarion-blog] .clarion-blog-card .clarion-blog-cover { aspect-ratio: 1200 / 630; }
+/* Clarion blog posts (app/blog/[slug]/page.tsx, ClickUp 1dfjb8ttqkx). The
+   body is Clarion's HTML set straight into the page, so it is styled here to
+   match the ContentPage prose (Tailwind's preflight strips heading and list
+   defaults). Unlayered for the same reason as .editorial-policy above: these
+   elements come from Clarion, not from markup Tailwind can scan. Tables arrive
+   wrapped in .table-scroll (lib/clarion-blog.ts processBody), so a wide table
+   scrolls inside its own box on a phone instead of widening the page. */
+.clarion-article { @apply break-words text-navy-900/75; }
+.clarion-article h2 {
+  @apply mb-5 mt-16 scroll-mt-28 text-2xl font-bold leading-tight text-navy-900 sm:text-3xl;
+}
+.clarion-article h3 { @apply mb-3 mt-10 scroll-mt-28 text-xl font-bold leading-snug text-navy-900; }
+.clarion-article h4 { @apply mb-2 mt-8 text-lg font-semibold text-navy-900; }
+.clarion-article > :first-child { @apply mt-0; }
+.clarion-article p,
+.clarion-article li { @apply leading-[1.8]; }
+.clarion-article p { @apply mt-6; }
+.clarion-article li p { @apply mt-0; }
+.clarion-article :is(h2, h3, h4) + p { @apply mt-0; }
+.clarion-article strong { @apply font-semibold text-navy-900; }
+.clarion-article a { @apply font-medium text-orange-700 underline decoration-orange-300 decoration-2 underline-offset-2 transition-colors hover:text-orange-600 hover:decoration-orange-500; }
+.clarion-article ol { @apply my-6 list-decimal space-y-3 pl-6 marker:font-semibold marker:text-orange-500; }
+.clarion-article ul { @apply my-6 list-disc space-y-3 pl-6 marker:text-orange-500; }
+.clarion-article blockquote { @apply my-8 border-l-4 border-orange-400 pl-5 italic text-navy-900/80; }
+.clarion-article img { @apply my-8 h-auto max-w-full rounded-2xl; }
+.clarion-article figure { @apply my-8; }
+.clarion-article figure img { @apply my-0; }
+.clarion-article figcaption { @apply mt-2 text-sm text-navy-900/60; }
+.clarion-article hr { @apply my-10 border-navy-100; }
+.clarion-article .table-scroll { @apply my-8 rounded-2xl border border-navy-100; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+.clarion-article table { border-collapse: collapse; width: 100%; min-width: 32rem; @apply text-[15px]; }
+.clarion-article th,
+.clarion-article td { @apply border-b border-navy-100 px-4 py-3 text-left align-top leading-snug text-navy-900/75; }
+.clarion-article th { @apply bg-sand-50 font-semibold text-navy-900; }
+.clarion-article td p,
+.clarion-article th p { @apply mt-0; }
+.clarion-article tbody tr:last-child td { @apply border-b-0; }

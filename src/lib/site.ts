@@ -53,15 +53,16 @@ export const site = {
     //
     // The key is read from NEXT_PUBLIC_CLARION_SITE_KEY when it is set, so it can
     // be managed in Vercel and overridden per environment. It MUST stay
-    // NEXT_PUBLIC_: three browser-side scripts read it as data-site-key (the chat
-    // widget and forms-capture in components/Clarion.tsx, the blog embed in
-    // components/ClarionBlog.tsx), and a server-only var is invisible to them.
+    // NEXT_PUBLIC_: two browser-side scripts read it as data-site-key (the chat
+    // widget and forms-capture in components/Clarion.tsx), and a server-only var
+    // is invisible to them. The blog is fetched on the server with the same key
+    // (lib/clarion-blog.ts).
     // That is not a leak — a Clarion site key is public by design and already
     // ships in the page source.
     //
     // The literal stays as the fallback because this Vercel project has no env
     // vars set, and an env-only gate would take the chat widget, form capture and
-    // the blog embed down with it — form capture being the only delivery path the
+    // the blog down with it — form capture being the only delivery path the
     // insurance-verification form has.
     clarion: {
       siteKey: process.env.NEXT_PUBLIC_CLARION_SITE_KEY || "cpx_8RF5FiJFYnDZgaFMY2fjSTtjCTQ84Wmk",
